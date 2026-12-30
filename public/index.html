@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b6e75" />
+    <meta name="description" content="Diydor - tezkor va zamonaviy messenjer." />
+    <title>Diydor</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./assets/aistudio/IMG_20261231_030249_6f78ab63.jpg" />
+    <style>
+      :root {
+        color: #183135;
+        background: #edf5f3;
+        font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-height: 100vh; }
+      .shell {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background:
+          radial-gradient(circle at 15% 15%, rgba(39, 173, 168, .24), transparent 28rem),
+          linear-gradient(145deg, #f7fbfa 0%, #e6f1ef 100%);
+      }
+      .card {
+        width: min(960px, 100%);
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+        align-items: center;
+        padding: 48px;
+        border: 1px solid rgba(11, 110, 117, .12);
+        border-radius: 32px;
+        background: rgba(255, 255, 255, .92);
+        box-shadow: 0 24px 70px rgba(27, 84, 82, .14);
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 22px;
+        font-weight: 800;
+      }
+      .brand img {
+        width: 44px;
+        height: 44px;
+        border-radius: 14px;
+        object-fit: cover;
+      }
+      h1 { margin: 28px 0 16px; font-size: clamp(40px, 7vw, 72px); line-height: .96; }
+      p { color: #587174; font-size: 18px; line-height: 1.65; }
+      .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 52px;
+        padding: 0 20px;
+        border-radius: 14px;
+        border: 1px solid #0b6e75;
+        background: #0b6e75;
+        color: white;
+        font-weight: 800;
+        text-decoration: none;
+      }
+      .button.secondary { background: white; color: #0b6e75; }
+      .preview {
+        width: 100%;
+        max-height: 620px;
+        object-fit: contain;
+        border-radius: 24px;
+        box-shadow: 0 18px 45px rgba(27, 84, 82, .18);
+      }
+      .status { margin-top: 18px; font-size: 14px; color: #75898b; }
+      @media (max-width: 760px) {
+        .card { grid-template-columns: 1fr; padding: 28px; gap: 24px; }
+        .preview { max-height: 420px; }
+        h1 { margin-top: 20px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <section class="card">
+        <div>
+          <div class="brand">
+            <img src="./assets/aistudio/IMG_20261231_030249_6f78ab63.jpg" alt="Diydor" />
+            Diydor
+          </div>
+          <h1>Xabarlaringiz bir joyda.</h1>
+          <p>Telefon raqamingiz orqali do‘stlaringizni toping, tezkor suhbat qiling va xabarlaringizni saqlab boring.</p>
+          <div class="actions">
+            <a class="button" id="apk-link" href="https://github.com/kuralmts-cmd/Diydor/releases/latest/download/app-debug.apk">Android uchun yuklab olish</a>
+            <button class="button secondary" id="install-button" type="button" hidden>Ilovani o‘rnatish</button>
+          </div>
+          <div class="status" id="status">Eng so‘nggi versiya GitHub Releases’dan olinadi.</div>
+        </div>
+        <img class="preview" src="./assets/aistudio/Screenshot_2026-12-31-03-37-59-814_com.android.chrome_426e89b6.jpg" alt="Diydor ilovasi ko‘rinishi" />
+      </section>
+    </main>
+    <script>
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      }
+
+      let installPrompt;
+      window.addEventListener("beforeinstallprompt", (event) => {
+        event.preventDefault();
+        installPrompt = event;
+        document.getElementById("install-button").hidden = false;
+      });
+      document.getElementById("install-button").addEventListener("click", async () => {
+        if (!installPrompt) return;
+        installPrompt.prompt();
+        await installPrompt.userChoice;
+        installPrompt = null;
+        document.getElementById("install-button").hidden = true;
+      });
+    </script>
+  </body>
+</html>

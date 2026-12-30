@@ -1,0 +1,17 @@
+{
+  "name": "Diydor",
+  "short_name": "Diydor",
+  "description": "Tezkor va zamonaviy messenjer.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#edf5f3",
+  "theme_color": "#0b6e75",
+  "icons": [
+    {
+      "src": "./assets/aistudio/IMG_20261231_030249_6f78ab63.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}

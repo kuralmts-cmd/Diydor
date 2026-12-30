@@ -1,0 +1,6 @@
+{
+  "name": "Diydor",
+  "description": "O‘zbek tilidagi zamonaviy messenjer — telefon raqam profili, chatlar ro‘yxati va Firebase orqali tezkor matnli suhbatlar.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

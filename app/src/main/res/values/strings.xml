@@ -1,0 +1,119 @@
+<resources>
+    <string name="app_name">Diydor</string>
+
+    <!-- Umumiylik / Umumiy -->
+    <string name="cd_back">Orqaga</string>
+    <string name="cd_close">Yopish</string>
+    <string name="cd_search">Qidirish</string>
+    <string name="cd_new_chat">Yangi suhbat</string>
+    <string name="cd_send_message">Xabar yuborish</string>
+    <string name="cd_profile">Profil</string>
+    <string name="cd_sign_out">Chiqish</string>
+    <string name="cd_edit_message">Xabarni tahrirlash</string>
+    <string name="cd_delete_message">Xabarni o‘chirish</string>
+    <string name="cd_saved_messages">Saqlangan xabarlar</string>
+    <string name="cd_welcome_illustration">Diydor messenjeri bezagi</string>
+    <string name="action_retry">Qayta urinish</string>
+    <string name="action_cancel">Bekor qilish</string>
+    <string name="action_save">Saqlash</string>
+    <string name="action_delete">O‘chirish</string>
+    <string name="action_continue">Davom etish</string>
+    <string name="action_sign_out">Hisobdan chiqish</string>
+
+    <!-- Kirish (Auth) -->
+    <string name="auth_title">Diydor</string>
+    <string name="auth_subtitle">Yaqinlaringiz bilan tez, sokin va xavfsiz muloqot</string>
+    <string name="auth_phone_notice_title">Telefon raqam bilan qanday kiriladi?</string>
+    <string name="auth_phone_notice_body">Bu muhitda SMS kod yuboruvchi Firebase Phone Auth avtomatik yoqilmagan. Avval Google orqali xavfsiz kiring, keyin o‘z telefon raqamingizni profilga biriktirib suhbat boshlaysiz.</string>
+    <string name="auth_sign_in_google">Google orqali kirish</string>
+    <string name="auth_signing_in">Kirilmoqda…</string>
+    <string name="auth_feature_realtime">Jonli xabarlar</string>
+    <string name="auth_feature_phone">Raqam orqali qidirish</string>
+    <string name="auth_feature_secure">Xavfsiz himoya</string>
+    <string name="auth_error_generic">Kirishda xatolik yuz berdi. Qayta urinib ko‘ring.</string>
+    <string name="auth_error_no_activity">Kirish oynasini ochib bo‘lmadi.</string>
+    <string name="auth_error_config">Google kirish sozlamasi topilmadi.</string>
+    <string name="auth_error_unexpected_credential">Kutilmagan kirish ma’lumoti olindi.</string>
+
+    <!-- Telefon raqam profili (Onboarding) -->
+    <string name="onboarding_title">Raqamingizni kiriting</string>
+    <string name="onboarding_subtitle">Do‘stlaringiz sizni shu telefon raqam orqali topishlari va yozishlari mumkin bo‘ladi.</string>
+    <string name="label_display_name">Ismingiz</string>
+    <string name="placeholder_display_name">Masalan: Azizbek Karimov</string>
+    <string name="label_phone_number">Telefon raqam</string>
+    <string name="placeholder_phone_number">90 123 45 67</string>
+    <string name="helper_phone_uz">O‘zbekiston raqami (+998) yoki xalqaro format</string>
+    <string name="label_bio">O‘zingiz haqingizda (ixtiyoriy)</string>
+    <string name="placeholder_bio">Masalan: Salom, men Diydordaman!</string>
+    <string name="label_avatar_color">Profil rangi</string>
+    <string name="onboarding_submit">Suhbatlarga o‘tish</string>
+    <string name="onboarding_saving">Saqlanmoqda…</string>
+    <string name="error_name_short">Ism kamida 2 ta harfdan iborat bo‘lsin.</string>
+    <string name="error_name_long">Ism 50 ta belgidan oshmasin.</string>
+    <string name="error_phone_invalid">To‘g‘ri telefon raqam kiriting (kamida 9 ta raqam).</string>
+    <string name="error_phone_taken">Bu telefon raqam boshqa hisobga biriktirilgan.</string>
+    <string name="error_bio_long">Ma’lumot 120 ta belgidan oshmasin.</string>
+    <string name="error_profile_save">Profilni saqlashda xatolik yuz berdi.</string>
+
+    <!-- Chatlar ro‘yxati -->
+    <string name="chats_title">Chatlar</string>
+    <string name="chats_search_placeholder">Ism yoki raqam qidirish…</string>
+    <string name="chats_empty_title">Hozircha suhbatlar yo‘q</string>
+    <string name="chats_empty_body">Yangi suhbat tugmasini bosib, telefon raqam orqali do‘stingizga yozing yoki o‘zingiz uchun eslatma oching.</string>
+    <string name="chats_no_search_results">Qidiruv bo‘yicha suhbat topilmadi</string>
+    <string name="chats_filter_all">Barchasi</string>
+    <string name="chats_filter_direct">Shaxsiy</string>
+    <string name="chats_filter_saved">Saqlangan</string>
+    <string name="chats_loading">Chatlar yuklanmoqda…</string>
+    <string name="chats_error">Chatlarni yuklashda xatolik yuz berdi.</string>
+    <string name="saved_messages_title">Saqlangan xabarlar</string>
+    <string name="saved_messages_subtitle">Shaxsiy qaydlar va xabarlar</string>
+    <string name="chat_preview_empty">Hali xabar yuborilmagan</string>
+    <string name="chat_preview_you">Siz: %1$s</string>
+    <string name="chats_new_button">Yangi suhbat</string>
+    <string name="action_open_saved">Saqlangan xabarlar</string>
+
+    <!-- Yangi chat / Raqam bo‘yicha qidirish -->
+    <string name="new_chat_title">Yangi suhbat</string>
+    <string name="new_chat_subtitle">Foydalanuvchini topish uchun telefon raqamini kiriting</string>
+    <string name="new_chat_search_button">Qidirish</string>
+    <string name="new_chat_searching">Qidirilmoqda…</string>
+    <string name="new_chat_not_found_title">Foydalanuvchi topilmadi</string>
+    <string name="new_chat_not_found_body">Bu raqam hali Diydorda ro‘yxatdan o‘tmagan. Do‘stingizni ilovaga taklif qiling va shu raqamni kiritishini ayting.</string>
+    <string name="new_chat_found_label">Topilgan foydalanuvchi</string>
+    <string name="new_chat_start_button">Suhbatni boshlash</string>
+    <string name="new_chat_self_card_title">Saqlangan xabarlar</string>
+    <string name="new_chat_self_card_body">O‘zingiz uchun qayd, havola va muhim matnlarni saqlang</string>
+    <string name="new_chat_error_lookup">Qidirishda xatolik yuz berdi.</string>
+    <string name="new_chat_error_create">Suhbat ochib bo‘lmadi.</string>
+
+    <!-- Suhbat (Chat Detail) -->
+    <string name="chat_input_placeholder">Xabar yozing…</string>
+    <string name="chat_editing_label">Xabarni tahrirlash</string>
+    <string name="chat_edited_badge">tahrirlandi</string>
+    <string name="chat_empty_title">Suhbatni boshlang</string>
+    <string name="chat_empty_body">Birinchi xabaringizni yozing — u shu zahoti yetkaziladi.</string>
+    <string name="chat_messages_loading">Xabarlar yuklanmoqda…</string>
+    <string name="chat_messages_error">Xabarlarni yuklashda xatolik yuz berdi.</string>
+    <string name="chat_error_send">Xabar yuborilmadi. Internetni tekshiring.</string>
+    <string name="chat_error_edit">Xabar tahrirlanmadi.</string>
+    <string name="chat_error_delete">Xabar o‘chirilmadi.</string>
+    <string name="chat_delete_confirm_title">Xabarni o‘chirasizmi?</string>
+    <string name="chat_delete_confirm_body">Bu xabar suhbatdan butunlay o‘chiriladi.</string>
+    <string name="chat_self_chat_delete_title">Suhbatni tozalash</string>
+    <string name="chat_today">Bugun</string>
+    <string name="chat_yesterday">Kecha</string>
+    <string name="chat_you_sender">Siz</string>
+    <string name="chat_menu_edit">Tahrirlash</string>
+    <string name="chat_menu_copy">Nusxalash</string>
+    <string name="chat_menu_delete">O‘chirish</string>
+    <string name="chat_copied_toast">Matn nusxalandi</string>
+
+    <!-- Profil -->
+    <string name="profile_title">Profil</string>
+    <string name="profile_edit_title">Ma’lumotlarni tahrirlash</string>
+    <string name="profile_google_email">Google hisobi</string>
+    <string name="profile_phone_saved">Profil yangilandi</string>
+    <string name="profile_sign_out_title">Hisobdan chiqasizmi?</string>
+    <string name="profile_sign_out_body">Qayta kirish uchun Google hisobingizni tanlashingiz kerak bo‘ladi.</string>
+</resources>

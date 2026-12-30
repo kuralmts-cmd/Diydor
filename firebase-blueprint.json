@@ -1,0 +1,213 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private profile of a Diydor messenger user containing their phone number, display name, bio, and avatar color.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase Auth UID matching document ID."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name shown in chats (2 to 50 characters)."
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "Formatted phone number (e.g., +998901234567)."
+        },
+        "bio": {
+          "type": "string",
+          "description": "Optional short status bio (up to 120 characters)."
+        },
+        "avatarColorHex": {
+          "type": "string",
+          "description": "Hex color code for avatar circle (#RRGGBB)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "displayName", "phoneNumber", "avatarColorHex", "createdAt", "updatedAt"]
+    },
+    "PhoneDirectoryEntry": {
+      "title": "PhoneDirectoryEntry",
+      "description": "Exact-lookup index mapping a normalized digits-only phone number to minimal public contact fields so users can start chats by phone number.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase Auth UID owning this phone entry."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name shown when found by phone search."
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "Formatted phone number (+998...)."
+        },
+        "avatarColorHex": {
+          "type": "string",
+          "description": "Hex color code for avatar circle (#RRGGBB)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "displayName", "phoneNumber", "avatarColorHex", "createdAt", "updatedAt"]
+    },
+    "Chat": {
+      "title": "Chat",
+      "description": "A 1-on-1 direct conversation or personal Saved Messages thread between participants.",
+      "type": "object",
+      "properties": {
+        "memberUids": {
+          "type": "array",
+          "description": "Bounded list (1 to 2) of participant Firebase Auth UIDs."
+        },
+        "memberNames": {
+          "type": "object",
+          "description": "Map of participant UID to display name for fast chat list rendering."
+        },
+        "memberPhones": {
+          "type": "object",
+          "description": "Map of participant UID to formatted phone number."
+        },
+        "memberColors": {
+          "type": "object",
+          "description": "Map of participant UID to avatar hex color."
+        },
+        "chatType": {
+          "type": "string",
+          "enum": ["DIRECT", "SELF"],
+          "description": "Conversation type: DIRECT for two users or SELF for Saved Messages."
+        },
+        "lastMessageText": {
+          "type": "string",
+          "description": "Preview of the latest message (0 to 500 characters)."
+        },
+        "lastMessageSenderId": {
+          "type": "string",
+          "description": "UID of the sender of the latest message, or empty string if no messages yet."
+        },
+        "lastMessageAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "createdBy": {
+          "type": "string",
+          "description": "UID of the user who initiated the chat."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "memberUids",
+        "memberNames",
+        "memberPhones",
+        "memberColors",
+        "chatType",
+        "lastMessageText",
+        "lastMessageSenderId",
+        "lastMessageAt",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "A text message inside a chat thread, denormalizing memberUids for rule evaluation without list lookups.",
+      "type": "object",
+      "properties": {
+        "chatId": {
+          "type": "string",
+          "description": "Parent chat document ID."
+        },
+        "senderId": {
+          "type": "string",
+          "description": "Authenticated UID of the sender."
+        },
+        "senderName": {
+          "type": "string",
+          "description": "Display name snapshot of the sender (1 to 50 characters)."
+        },
+        "memberUids": {
+          "type": "array",
+          "description": "Denormalized participant UIDs matching parent chat."
+        },
+        "text": {
+          "type": "string",
+          "description": "Message text body (1 to 2000 characters)."
+        },
+        "edited": {
+          "type": "boolean",
+          "description": "True if the message text has been edited after sending."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "chatId",
+        "senderId",
+        "senderName",
+        "memberUids",
+        "text",
+        "edited",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only user profile documents."
+    },
+    "/phoneDirectory/{phoneKey}": {
+      "schema": { "$ref": "#/entities/PhoneDirectoryEntry" },
+      "description": "Exact-match phone number lookup index (list disabled to prevent scraping)."
+    },
+    "/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/Chat" },
+      "description": "Direct and self chat threads accessible only to listed memberUids."
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/Message" },
+      "description": "Text messages scoped to chat members via denormalized memberUids."
+    }
+  }
+}

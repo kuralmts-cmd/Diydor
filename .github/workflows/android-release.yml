@@ -23,9 +23,6 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Download Gradle
         run: |
           curl --fail --location --silent --show-error \
@@ -33,9 +30,15 @@ jobs:
             --output /tmp/gradle.zip
           unzip -q /tmp/gradle.zip -d /tmp
 
+      - name: Create debug keystore
+        run: |
+          keytool -genkeypair -keystore debug.keystore \
+            -storepass android -keypass android \
+            -alias androiddebugkey -keyalg RSA -validity 10000 \
+            -dname "CN=Debug"
+
       - name: Build debug APK
         run: |
-          sdkmanager "platform-tools" "platforms;android-37" "build-tools;37.0.0"
           /tmp/gradle-9.3.1/bin/gradle assembleDebug --no-daemon
 
       - name: Upload APK artifact

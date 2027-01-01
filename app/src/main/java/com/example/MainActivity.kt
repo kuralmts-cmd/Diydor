@@ -77,14 +77,30 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 private fun DiydorRoot() {
-    var currentUser by remember { mutableStateOf(Firebase.auth.currentUser) }
+    var firebaseError by remember { mutableStateOf<String?>(null) }
+    val authResult = remember { runCatching { Firebase.auth } }
+    val auth = authResult.getOrNull()
+    var currentUser by remember(auth) { mutableStateOf(auth?.currentUser) }
 
-    DisposableEffect(Unit) {
-        val listener = FirebaseAuth.AuthStateListener { auth ->
-            currentUser = auth.currentUser
+    if (auth == null) {
+        firebaseError = authResult.exceptionOrNull()?.localizedMessage ?: "Firebase sozlamalari topilmadi"
+    }
+
+    DisposableEffect(auth) {
+        if (auth == null) {
+            onDispose {}
+        } else {
+            val listener = FirebaseAuth.AuthStateListener { updatedAuth ->
+                currentUser = updatedAuth.currentUser
+            }
+            auth.addAuthStateListener(listener)
+            onDispose { auth.removeAuthStateListener(listener) }
         }
-        Firebase.auth.addAuthStateListener(listener)
-        onDispose { Firebase.auth.removeAuthStateListener(listener) }
+    }
+
+    if (firebaseError != null) {
+        FirebaseSetupError(firebaseError!!)
+        return
     }
 
     val user = currentUser
@@ -101,6 +117,34 @@ private fun DiydorRoot() {
                 currentUserId = user.uid,
                 suggestedName = user.displayName.orEmpty(),
                 googleEmail = user.email
+            )
+        }
+    }
+}
+
+@Composable
+private fun FirebaseSetupError(message: String) {
+    Surface(
+        modifier = Modifier.fillMaxSize(),
+        color = MaterialTheme.colorScheme.background
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(24.dp),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text(
+                text = "Ilovani ishga tushirishda Firebase sozlamasi topilmadi.",
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.error
+            )
+            Spacer(Modifier.height(12.dp))
+            Text(
+                text = "Google/Firebase konfiguratsiyasi qo‘shilgan bo‘lishi kerak.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onBackground
             )
         }
     }

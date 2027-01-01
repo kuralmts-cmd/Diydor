@@ -48,6 +48,7 @@ import com.example.ui.screens.AuthScreen
 import com.example.ui.screens.ChatDetailScreen
 import com.example.ui.screens.ChatsListScreen
 import com.example.ui.screens.NewChatScreen
+import com.example.ui.screens.OfflineDiydorScreen
 import com.example.ui.screens.PhoneProfileScreen
 import com.example.ui.screens.ProfileScreen
 import com.example.ui.theme.DiydorTheme
@@ -77,13 +78,13 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 private fun DiydorRoot() {
-    var firebaseError by remember { mutableStateOf<String?>(null) }
     val authResult = remember { runCatching { Firebase.auth } }
     val auth = authResult.getOrNull()
     var currentUser by remember(auth) { mutableStateOf(auth?.currentUser) }
 
     if (auth == null) {
-        firebaseError = authResult.exceptionOrNull()?.localizedMessage ?: "Firebase sozlamalari topilmadi"
+        OfflineDiydorScreen()
+        return
     }
 
     DisposableEffect(auth) {
@@ -96,11 +97,6 @@ private fun DiydorRoot() {
             auth.addAuthStateListener(listener)
             onDispose { auth.removeAuthStateListener(listener) }
         }
-    }
-
-    if (firebaseError != null) {
-        FirebaseSetupError(firebaseError!!)
-        return
     }
 
     val user = currentUser
@@ -117,34 +113,6 @@ private fun DiydorRoot() {
                 currentUserId = user.uid,
                 suggestedName = user.displayName.orEmpty(),
                 googleEmail = user.email
-            )
-        }
-    }
-}
-
-@Composable
-private fun FirebaseSetupError(message: String) {
-    Surface(
-        modifier = Modifier.fillMaxSize(),
-        color = MaterialTheme.colorScheme.background
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(24.dp),
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Text(
-                text = "Ilovani ishga tushirishda Firebase sozlamasi topilmadi.",
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.error
-            )
-            Spacer(Modifier.height(12.dp))
-            Text(
-                text = "Google/Firebase konfiguratsiyasi qo‘shilgan bo‘lishi kerak.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onBackground
             )
         }
     }

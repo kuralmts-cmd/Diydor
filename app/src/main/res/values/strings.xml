@@ -1,5 +1,6 @@
 <resources>
     <string name="app_name">Diydor</string>
+    <string name="default_web_client_id" translatable="false"></string>
 
     <!-- Umumiylik / Umumiy -->
     <string name="cd_back">Orqaga</string>
